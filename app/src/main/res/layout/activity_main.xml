@@ -5,19 +5,16 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".MainActivity">
-    <fragment
-        android:id="@+id/fragment_book_title"
-        android:name="id.ac.polbeng.natasya.fragmentexample1.BookTitle"
+    <LinearLayout
+        android:id="@+id/fragtop"
         android:layout_width="match_parent"
-        android:layout_height="0px"
+        android:layout_height="match_parent"
         android:layout_weight="1"
-        tools:layout="@layout/book_titles" />
-    <fragment
-        android:id="@+id/fragment_book_description"
-
-        android:name="id.ac.polbeng.natasya.fragmentexample1.BookDescription"
+        android:orientation="horizontal"/>
+    <LinearLayout
+        android:id="@+id/fragbottom"
         android:layout_width="match_parent"
-        android:layout_height="0px"
+        android:layout_height="match_parent"
         android:layout_weight="1"
-        tools:layout="@layout/book_description" />
+        android:orientation="horizontal"/>
 </LinearLayout>

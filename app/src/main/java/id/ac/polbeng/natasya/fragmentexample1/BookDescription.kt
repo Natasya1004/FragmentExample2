@@ -1,11 +1,12 @@
-package id.ac.polbeng.natasya.fragmentexample1
+package id.ac.polbeng.natasya.fragmentexample2
 
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import id.ac.polbeng.natasya.fragmentexample1.databinding.BookDescriptionBinding
+import id.ac.polbeng.natasya.fragmentexample2.databinding.BookDescriptionBinding
+
 class BookDescription : Fragment() {
     private var _binding: BookDescriptionBinding? = null
 

@@ -1,20 +1,41 @@
-package id.ac.polbeng.natasya.fragmentexample1
-import androidx.appcompat.app.AppCompatActivity
+package id.ac.polbeng.natasya.fragmentexample2
+
 import android.os.Bundle
-import id.ac.polbeng.natasya.fragmentexample1.databinding.ActivityMainBinding
+import androidx.appcompat.app.AppCompatActivity
+import id.ac.polbeng.natasya.fragmentexample1.Coordinator
+import id.ac.polbeng.natasya.fragmentexample2.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity(), Coordinator {
     private lateinit var binding: ActivityMainBinding
+    private lateinit var fragBookDescription: BookDescription
+    private lateinit var fragBookTitle: BookTitle
+    private val BOOK_TITLE_TAG = "bookTitleFragment"
+    private val BOOK_DESCRIPTION_TAG = "bookDescriptionFragment"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        if (savedInstanceState == null) {
+            fragBookTitle = BookTitle()
+            fragBookDescription = BookDescription()
+        }else{
+            fragBookTitle =
+                supportFragmentManager.findFragmentByTag(BOOK_TITLE_TAG) as BookTitle
+            fragBookDescription =
+                supportFragmentManager.findFragmentByTag(BOOK_DESCRIPTION_TAG) as
+                        BookDescription
+        }
+        if (!fragBookTitle.isInLayout) {
+            supportFragmentManager
+                .beginTransaction()
+                .replace(binding.fragtop.id, fragBookTitle,
+                    BOOK_TITLE_TAG)
+                .replace(binding.fragbottom.id, fragBookDescription,
+                    BOOK_DESCRIPTION_TAG)
+
+                .commit()
+        }
     }
     override fun onBookChanged(index:Int) {
-        val frag =
-            supportFragmentManager.findFragmentById(R.id.fragment_book_description)
-        if (frag is BookDescription) {
-            frag.changeDescription(index)
-        }
-
+        fragBookDescription.changeDescription(index)
     }
 }
